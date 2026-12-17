@@ -1,0 +1,160 @@
+1
+00:00:00,365 --> 00:00:00,979
+In this town,
+
+2
+00:00:00,999 --> 00:00:02,459
+one penny decides what time it
+
+3
+00:00:02,479 --> 00:00:02,735
+is.
+
+4
+00:00:02,760 --> 00:00:04,104
+You see, everything runs on the
+
+5
+00:00:04,124 --> 00:00:04,984
+big tower clock.
+
+6
+00:00:05,004 --> 00:00:05,646
+When it bongs,
+
+7
+00:00:05,666 --> 00:00:06,473
+the baker opens,
+
+8
+00:00:06,493 --> 00:00:07,217
+the bus leaves,
+
+9
+00:00:07,237 --> 00:00:08,487
+and Grandpa falls asleep.
+
+10
+00:00:08,607 --> 00:00:09,266
+Instantly.
+
+11
+00:00:09,286 --> 00:00:10,331
+But me? I'm late.
+
+12
+00:00:10,351 --> 00:00:11,016
+Four seconds late.
+
+13
+00:00:11,036 --> 00:00:12,004
+Every single day.
+
+14
+00:00:12,024 --> 00:00:13,247
+Just enough to miss the bus.
+
+15
+00:00:13,267 --> 00:00:14,029
+So last Tuesday,
+
+16
+00:00:14,049 --> 00:00:14,956
+I climbed the tower.
+
+17
+00:00:14,976 --> 00:00:15,798
+I whacked the gears.
+
+18
+00:00:15,818 --> 00:00:16,544
+Bong! Nothing.
+
+19
+00:00:16,564 --> 00:00:17,620
+I pushed the pendulum.
+
+20
+00:00:17,640 --> 00:00:18,308
+It pushed back.
+
+21
+00:00:18,328 --> 00:00:19,283
+I oiled everything.
+
+22
+00:00:19,303 --> 00:00:20,875
+Big mistake. The whole town was
+
+23
+00:00:20,895 --> 00:00:21,255
+late.
+
+24
+00:00:21,275 --> 00:00:21,995
+Then I saw it.
+
+25
+00:00:22,015 --> 00:00:23,510
+A tiny stack of old pennies,
+
+26
+00:00:23,530 --> 00:00:24,620
+right on the pendulum.
+
+27
+00:00:24,641 --> 00:00:25,895
+That's how they really fix Big
+
+28
+00:00:25,915 --> 00:00:27,015
+Ben's clock in London.
+
+29
+00:00:27,035 --> 00:00:28,298
+Every penny you add makes the
+
+30
+00:00:28,318 --> 00:00:30,820
+clock gain 0.4 seconds a day.
+
+31
+00:00:30,869 --> 00:00:32,037
+I needed four seconds.
+
+32
+00:00:32,057 --> 00:00:33,535
+Ten pennies. Problem solved!
+
+33
+00:00:33,555 --> 00:00:35,359
+Except... it's four seconds every day.
+
+34
+00:00:35,379 --> 00:00:36,053
+One year later,
+
+35
+00:00:36,073 --> 00:00:37,691
+the whole town is twenty-four minutes
+
+36
+00:00:37,711 --> 00:00:38,066
+early.
+
+37
+00:00:38,086 --> 00:00:39,681
+The bus leaves before the driver.
+
+38
+00:00:39,756 --> 00:00:41,436
+The baker sells tomorrow's bread.
+
+39
+00:00:41,846 --> 00:00:43,691
+Everyone's early... except Grandpa.
+
+40
+00:00:43,806 --> 00:00:45,256
+ANGUS: Five more minutes.
+

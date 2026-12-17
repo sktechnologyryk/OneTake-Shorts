@@ -1,0 +1,13 @@
+{
+  "topic": "In This Town, One Penny Controls Time",
+  "mechanism": "pendulum-penny-clock-regulation",
+  "status": "research",
+  "size": [
+    1440,
+    2560
+  ],
+  "fps": 60,
+  "camera_count": 1,
+  "sources": [],
+  "beats": []
+}

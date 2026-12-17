@@ -1,0 +1,21 @@
+[
+ ["N", "In this town, one penny decides what time it is.", 0.10, "Hook, punchy"],
+ ["N", "You see, everything runs on the big tower clock.", 0.06, "Fast"],
+ ["N", "When it bongs, the baker opens, the bus leaves,", 0.04, "Rhythmic"],
+ ["N", "and Grandpa falls asleep. Instantly.", 0.10, "Deadpan"],
+ ["N", "But me? I'm late. Four seconds late. Every single day.", 0.06, "Frustrated"],
+ ["N", "Just enough to miss the bus.", 0.10, "Sigh"],
+ ["N", "So last Tuesday, I climbed the tower.", 0.06, "Determined"],
+ ["N", "I whacked the gears. Bong! Nothing.", 0.06, "Comic"],
+ ["N", "I pushed the pendulum. It pushed back.", 0.06, "Comic"],
+ ["N", "I oiled everything. Big mistake. The whole town was late.", 0.10, "Panicked"],
+ ["N", "Then I saw it. A tiny stack of old pennies, right on the pendulum.", 0.06, "Discovery"],
+ ["N", "That's how they really fix Big Ben's clock in London.", 0.06, "Wow fact"],
+ ["N", "Every penny you add makes the clock gain {0.4|zero point four} seconds a day.", 0.08, "Clear fact"],
+ ["N", "I needed four seconds. Ten pennies. Problem solved!", 0.10, "Proud"],
+ ["N", "Except... it's four seconds every day.", 0.06, "Uh-oh"],
+ ["N", "One year later, the whole town is twenty-four minutes early.", 0.06, "Fast"],
+ ["N", "The bus leaves before the driver. The baker sells tomorrow's bread.", 0.50, "Fast, then beat"],
+ ["N", "Everyone's early... except Grandpa.", 0.20, "Deadpan"],
+ ["A", "Five more minutes.", 0.30, "Sleepy mumble"]
+]

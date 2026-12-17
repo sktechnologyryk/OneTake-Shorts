@@ -118,3 +118,15 @@ Run `final` in the background. Commit + push after `pre`, after a clean scan, an
 - Do not re-read the kit every time. Read this file, `research/competitors.md` (used topics), and episode 1's scene code only where it changes.
 - Use contact sheets rather than single frames. Use scan.py rather than eyeballing every frame.
 - Use one full-res render. If scan.py and a 2 s contact sheet are clean, deliver.
+
+
+## Episode 2 additions (Penny Clock)
+- **Word alignment (voice.py):** at fast pace (200+ wpm) the old aligner snapped punctuation to the LONGEST gaps and crammed words together.
+  It now snaps each break to the gap nearest its phoneme-weighted expected time, and keeps the cuts monotonic. Check: no word may start <0.06 s after the previous one.
+- **Beat times from words:** in flight.py use `W(word, n, after=)` (word start times from words.json). Common words repeat ("late.", "seconds", "Grandpa"), so pass `after=`.
+- **Whip pans:** when the camera turns more than ~120° between two nodes, the interpolated target passes right next to the eye, and you get a flat close-up frame.
+  Add a middle node with the target at a sensible distance (keep eye-to-target distance at 2 m or more).
+- **Flying through a solid object (clock dial):** don't pop it on and off. Animate it as a door that swings open while the camera passes (hinged at one edge).
+- **New cast rigs:** `actors.py` supports variants: G (grandpa costume on the Angus rig), K (baker on the Nell rig), D (bus driver), H (kid hero, 0.7 body scale, 1.22× head).
+  New actions: run, sit, sleep, whack, oil, drop, flop, face, bread, flip, wave; props: wrench, oil, coin.
+- **Gate 3 preview:** `python director.py 1440 ../delivery/preview_v1.mp4 0 10` takes ~2 min. Run scan.py on it before sending.
