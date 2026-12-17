@@ -1,0 +1,65 @@
+# Lessons from episode 1 (Falkirk Wheel): fast path for every next episode
+
+Read this before starting a new episode. It turns episode 1's trial and error into defaults.
+Goal: a new episode in one pass. Write the script, build it, run one draft scan, render the master once, then deliver.
+
+## 0. Machine + tools (already installed; do not reinstall)
+- Laptop: i5-8365U, 8 GB RAM, Intel UHD 620 (OpenGL 3.3 OK), Windows 11. Use Git Bash paths `/c/xampp/htdocs/One Take/...`.
+- Render/bpy venv: `/c/xampp/htdocs/One Take/.venv/Scripts/python` (Python 3.11, bpy 4.5.3, numpy 1.26, moderngl, Pillow).
+- TTS venv: `/c/xampp/htdocs/One Take/.venv-tts/Scripts/python` with kokoro-onnx. Models are in `/c/xampp/htdocs/One Take/models/` (`kokoro-v1.0.onnx`, `voices-v1.0.bin`).
+- Voices (approved by the user): narrator = 0.62 × am_michael + 0.38 × am_puck at speed 1.07. Characters: bm_george 1.02 (older Scottish/British man), bf_emma 0.96 (woman). Other voices: am_*, af_*, bm_*, bf_*.
+- No ElevenLabs key. Do not use paid services without the user's OK.
+- ffmpeg is on PATH. Write `-ss 0.6`, not `-ss .6`; ffmpeg rejects a leading dot.
+- Episode 1's master renders in about 10–18 min (3192 frames at 1440×2560). The camera bake takes 10 s.
+
+## 1. Start from episode 1's code, not the Example
+Copy `episodes/why-a-giant-wheel-.../scene/` into the new episode and replace the world:
+- Reuse unchanged: `engine.py` (water shader `cc.w<-2.5`, `art==3` lit textures, daytime sky, 60000 instances), `director.py`, `voice.py`, `subs.py`, `sound.py` (structure), `sheets.py`, `env_sheet.py`, `boardsheet.py`, `project.py`, `test_world.py`, `art.py` (mouth set).
+- `actors.py` has 2 reusable rigs with 10 expressions and 14 acts. For new characters, change hair, clothes and colours, not the rig.
+- Replace for the new topic: `world.py` (set + mechanism), `flight.py` (choreography + camera nodes + `frame()`), `lines.json`, `brief.json`, and the sound cue times in `sound.py`.
+
+## 2. Order of work (cheapest first)
+1. Topic + sources → `brief.json`, check `research/competitors.md` used list, reserve with `scripts/episode.py`.
+2. `lines.json` → `voice.py` → `words.json` gives the real timings. Time everything (camera nodes, sound cues, actions) from words.json, never guesses.
+3. `world.py`. Check it with `test_world.py` (6 fixed views, 360 px wide). Fix the geometry before any camera work.
+4. `sheets.py` + `env_sheet.py` → art sheets (render from the film rig = automatic consistency).
+5. `flight.py` camera. Preview with `python flight.py STEP START END` (216 px contact sheet; 0.25 s step for the whole film, 0.1 s step for problem spots).
+6. **Draft scan before the master**: render a low-res draft (`python director.py 360 ../delivery/_draft.mp4`; much faster than full res), then run
+   `python onetake-shorts/scripts/scan.py ../delivery/_draft.mp4 --fps 20 --sheet ../boards/_scan.jpg`
+   and fix every flagged range longer than ~0.12 s, or any flagged range during dialogue or a reveal.
+7. `sound.py` → `mixed_raw.wav` → two-pass loudnorm → `mixed.wav`. The target is −15 LUFS with true peak ≤ −1 dB; the voice ducks the music by about 5–6 dB.
+8. Master render once: `python director.py 1440 ../delivery/master_v1.mp4` (background). Then `check.py`, `scan.py`, a contact sheet every 2 s, and `boardsheet.py`.
+9. `project.py` (.blend) after the render finishes. Do not run it during a render: 8 GB of RAM is not enough for both.
+
+## 3. Camera rules that cost us re-renders (check these in the node list BEFORE rendering)
+- Interpolate in **eye/target space** (already in `build_path`). Per-parameter yaw/d/h interpolation swings the camera through geometry.
+- **Moving characters vs anchored nodes:** when a character moves between two nodes (steps, points, turns), add a middle node that pulls back (d ≥ 3, raised h). Episode 1 had the camera inside Angus's cap at 3.8 s.
+- **Never move straight from a close-up behind a counter, desk or wall to a far wide shot.** First hold or ease the close-up for 0.2 s, then go out the open side. Know every wall's x/z extent (write them as comments in world.py) and keep the straight line between consecutive eyes clear of them. This bug appeared twice: the button at 36 s and Nell's exit at 47 s.
+- **The big reveal line must show the thing.** "The whole wheel turns!" first showed an aqueduct wall. Reveals are 3/4 front views from far enough out to see the whole mechanism. Check this beat at a 0.1 s step.
+- Rotating parts (wheel arms) sweep through foreground cameras. A 0.1 s wipe is fine as a transition. A longer one must be moved.
+- Motion-blurred whip pans of ≤ 0.15 s across ground or walls are OK; anything longer reads as a glitch.
+- Characters stay big: a close-up is d 1.7–2.4 and a two-shot is d 3–4.
+
+## 4. Look/character lessons
+- Mouths are texture panels. An open-mouth teeth shape must be a chord inside the ellipse, not a rectangle.
+- Brows must sit below the hat brim (brows y .19, cap raised) or the acting disappears.
+- Hair = ≥ 80 balls + one cap ball over the skull (no bald gaps).
+- The engine has **no transparency**: steam or smoke made of white balls is solid. Never put steam in front of a face; use 2–3 small puffs, away from heads.
+- Opaque thin rings for gears, not solid discs (a disc blocks the action behind it).
+- Water hulls/props must sit below the water plane or they poke through. Check in `test_world.py`.
+
+## 5. Sound lessons
+- `add()` pan: use `min(1, 1 - pan)` / `min(1, 1 + pan)`.
+- Leave 0.5–1 s of real silence before the punchline line. This works well.
+- Loudnorm in two passes with `linear=true`. Measure the first pass, then feed the measured values into the second.
+
+## 6. Git / delivery
+- Repo: https://github.com/sktechnologyryk/OneTake-Shorts (main). Git LFS tracks mp4/wav/blend/ttf. Commit + push at every milestone.
+- `.gitignore` ignores `episodes/*/delivery/*.mp4`, so the final master needs `git add -f`. Never `git add -A` while a render is writing an mp4.
+- Keep earlier versions (v1, v2 …) locally. Push only the final master.
+- Deliver: MP4, packed .blend, scene/*.py, art sheets, storyboard.md/jpg, voice.wav, music.wav, sfx.wav, mixed.wav, captions.srt, words.srt, youtube.md. Never publish without the user's OK.
+
+## 7. Token/time budget for next episodes
+- Do not re-read the kit every time. Read this file, `research/competitors.md` (used topics), and episode 1's scene code only where it changes.
+- Use contact sheets rather than single frames. Use scan.py rather than eyeballing every frame.
+- Use one full-res render. If scan.py and a 2 s contact sheet are clean, deliver.
