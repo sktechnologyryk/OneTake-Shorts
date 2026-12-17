@@ -55,3 +55,5 @@ Roblox Studio-style animation with reused characters, reused sets and many cuts.
 Where we beat them: one continuous cinematic camera (no cuts), a real mechanism explained with sourced facts, an original score + SFX,
 and word-by-word captions. They win on volume and character familiarity. Keep a small recurring cast (Angus + Nell can return)
 so viewers recognise them, like their reused avatars.
+
+See also research/viral-patterns.md: hook formulas, 7-beat skeleton, pace, motion, caption and audio specs imported from a user-supplied research doc (2026-12-17).

@@ -66,6 +66,28 @@ Run `final` in the background. Commit + push after `pre`, after a clean scan, an
 - Leave 0.5–1 s of real silence before the punchline line. This works well.
 - Loudnorm in two passes with `linear=true`. Measure the first pass, then feed the measured values into the second.
 
+## 5a. Viral-format rules we ADOPT (from research/viral-patterns.md; their claims, not verified by us)
+- **Hook:** sentence 1 is the absurd, concrete situation: no greeting, no setup, never explained. Ours: "This guy just rolled a grand piano onto his boat…"
+  For a fiction/what-if episode use "In this town, …" / "In this world, …" (never "city/country").
+- **Skeleton for our explainers:** absurd claim/bet → wrong guess ("should tip… right?") → "Nope. Watch the X." proof ladder (3 beats, each a visible reversal)
+  → the fact as a loophole line → a present-tense flip button. No like/subscribe line in the script.
+- **Pace:** ep1 ran 149 words / 52.6 s ≈ 170 wpm. Story channels run 230-305 wpm. For explainers aim at **190-215 wpm** (45-55 s ≈ 160-195 words). Do not speed the TTS past what is clear; cut words instead.
+- **Visual change every 0.2-0.5 s, a beat change every 1-1.5 s.** In a one-take this means a camera move, focus subject or action change on every clause, not a cut.
+- **Idle on every character, every frame:** breathing bob, a blink every 2-4 s, gaze shifts. No pose frozen for > 0.5 s; reaction holds ≤ 0.6 s with the camera still pushing.
+- **Anticipation → action → overshoot → settle** on every big action; a scale pop on transformations.
+- **Every set has a moving background element** (water ripple, clouds, flags, crowd, steam). **Every prop shown is used.**
+- **First frame:** one big face or the key object within 1.5 s. Whoever the narration names is on screen.
+- **Captions:** already match the majority spec (1 word, Poppins ExtraBold, white + black stroke, hard shadow, pop-in, ~70% height). Optional upgrades: lowercase,
+  +15% size on ≤ 1 key word per 5 s, drop the caption in silences > 0.4 s.
+- **Audio levels vs voice:** music −21 dB (−8 dB more under speech), ambience −32 dB, SFX −17 dB (soft −20, impact peak −14 for ≤ 0.3 s), one SFX per action,
+  no whoosh on every move, SFX panned to the screen side. Final −14 to −15 LUFS, TP ≤ −1.5. The voice must be clear at phone volume.
+
+## 5b. Where their format CONFLICTS with OneTake (keep ours)
+- They cut every 1-1.5 s; **OneTake is one continuous camera.** Get the same energy through camera speed changes, whip-pans, foreground wipes and new subjects entering.
+- They use block/R6 avatars; OneTake uses its own rounded rigs (Angus, Nell). Their visual bible applies only if the user asks for a block-avatar series.
+- They render 1080×1920 at 30 fps; **OneTake delivers 1440×2560 at 60 fps.**
+- They wait for an ElevenLabs upload; we use approved local Kokoro unless the user supplies ElevenLabs audio.
+
 ## 6. Git / delivery
 - Repo: https://github.com/sktechnologyryk/OneTake-Shorts (main). Git LFS tracks mp4/wav/blend/ttf. Commit + push at every milestone.
 - `.gitignore` ignores `episodes/*/delivery/*.mp4`, so the final master needs `git add -f`. Never `git add -A` while a render is writing an mp4.
