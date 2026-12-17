@@ -41,3 +41,17 @@ Technique: one-word evocative titles + emoji, emotional twist endings, high-conc
 - Fire-hydrant pentagon nuts
 - Mechanical music box pinned cylinder
 - Why ships use bulbous bows
+
+## How the story channels produce so fast (and where OneTake must beat them)
+Basis: their public Shorts pages (titles, thumbnails, view counts, upload volume), not a frame-by-frame breakdown.
+What they show: 265-616 uploads each, Roblox avatars + Roblox sets. The visual signs (blocky avatars, game sets) point to
+Roblox Studio-style animation with reused characters, reused sets and many cuts. The typical method is inferred, not confirmed.
+- **Speed comes from reuse:** the same avatar cast and the same sets in every video. Only the story changes.
+  → OneTake does the same: `make.py new` copies the proven engine/rigs/director/sound/sheets. Only world.py, flight.py and the script change.
+- **Hook in the first second:** a stated rule, a "Never let…" line or an "X vs Y" setup, plus 2-3 word titles with one CAPS word or an emoji.
+  → Our hook line is the character doing the absurd thing in second 1, plus a title with one CAPS word.
+- **Emotion/twist ending:** Gneef's one-word titles + twist endings get the biggest views (13-21M).
+  → Every OneTake ends with a character-driven reversal that leaves the facts untouched.
+Where we beat them: one continuous cinematic camera (no cuts), a real mechanism explained with sourced facts, an original score + SFX,
+and word-by-word captions. They win on volume and character familiarity. Keep a small recurring cast (Angus + Nell can return)
+so viewers recognise them, like their reused avatars.

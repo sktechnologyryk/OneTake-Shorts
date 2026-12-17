@@ -2,13 +2,13 @@
 Writes ../sound/voice.wav (24 kHz mono 16-bit) and words.json with per-word timings.
 Run with the TTS venv:  ..\\..\\..\\..\\.venv-tts\\Scripts\\python voice.py
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 HERE = Path(__file__).resolve().parent
-MODELS = Path(__file__).resolve().parents[4] / 'models'
+MODELS = Path(os.environ.get('ONETAKE_MODELS', r'C:\xampp\htdocs\One Take\models'))
 k = Kokoro(str(MODELS / 'kokoro-v1.0.onnx'), str(MODELS / 'voices-v1.0.bin'))
 # Young, energetic American male narrator: blend of two American male styles.
 narr = .62 * k.get_voice_style('am_michael') + .38 * k.get_voice_style('am_puck')

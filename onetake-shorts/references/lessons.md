@@ -19,6 +19,7 @@ Copy `episodes/why-a-giant-wheel-.../scene/` into the new episode and replace th
 - Replace for the new topic: `world.py` (set + mechanism), `flight.py` (choreography + camera nodes + `frame()`), `lines.json`, `brief.json`, and the sound cue times in `sound.py`.
 
 ## 2. Order of work (cheapest first)
+0. Prefer the one-command pipeline in §2a; the steps below are what it runs.
 1. Topic + sources → `brief.json`, check `research/competitors.md` used list, reserve with `scripts/episode.py`.
 2. `lines.json` → `voice.py` → `words.json` gives the real timings. Time everything (camera nodes, sound cues, actions) from words.json, never guesses.
 3. `world.py`. Check it with `test_world.py` (6 fixed views, 360 px wide). Fix the geometry before any camera work.
@@ -30,6 +31,18 @@ Copy `episodes/why-a-giant-wheel-.../scene/` into the new episode and replace th
 7. `sound.py` → `mixed_raw.wav` → two-pass loudnorm → `mixed.wav`. The target is −15 LUFS with true peak ≤ −1 dB; the voice ducks the music by about 5–6 dB.
 8. Master render once: `python director.py 1440 ../delivery/master_v1.mp4` (background). Then `check.py`, `scan.py`, a contact sheet every 2 s, and `boardsheet.py`.
 9. `project.py` (.blend) after the render finishes. Do not run it during a render: 8 GB of RAM is not enough for both.
+
+## 2a. ONE-COMMAND PIPELINE (use this; measured times on this laptop)
+```
+python onetake-shorts/scripts/make.py new "Topic title" --mechanism some-mechanism   # reserve + copy template
+#   ...rewrite brief.json, scene/lines.json, world.py, flight.py, sound.py cue times, art.py props, boardsheet.py beats, project.py OUT name
+python onetake-shorts/scripts/make.py episodes/<slug> pre          # voice+art+sheets+env+sound(loudnorm)+subs  ~1.5 min
+python onetake-shorts/scripts/make.py episodes/<slug> draft scan   # 360px draft ~3.5 min + glitch scan 7 s
+#   fix flagged ranges in flight.py, repeat draft scan until only <=0.1 s wipes remain
+python onetake-shorts/scripts/make.py episodes/<slug> final        # master ~10-18 min, check, scan, storyboard, .blend
+```
+A 360 px draft scan finds exactly the same glitches as the full master (verified on episode 1). Never render the full master before the draft scan is clean.
+Run `final` in the background. Commit + push after `pre`, after a clean scan, and after `final` (`git add -f` for the master mp4).
 
 ## 3. Camera rules that cost us re-renders (check these in the node list BEFORE rendering)
 - Interpolate in **eye/target space** (already in `build_path`). Per-parameter yaw/d/h interpolation swings the camera through geometry.
