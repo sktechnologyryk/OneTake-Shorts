@@ -1,0 +1,32 @@
+ONETAKE SHORTS  /  SHAILENDRA SONI
+Production kit   •   One camera   •   1440 x 2560   •   60 fps
+
+1. ZIP ko Extract All karo. OneTake-Shorts folder ko ek hi jagah rakho.
+2. index.html double-click karo. Sample dekho. Topic khud likh sakte ho ya blank chhodo.
+3. Claude, Codex, Muse ya Antigravity mein isi project ko kholo aur neeche wala prompt paste karo.
+4. Agar assistant folder nahi padh sakta, usko MASTER.md aur onetake-shorts folder attach karo. Sirf text support ho to MASTER.md ka poora content paste karo.
+5. Agli baar bhi yahi project aur episodes folder use karo. Tab purane topics check ho sakte hain.
+
+COPY THIS PROMPT
+
+Read onetake-shorts/SKILL.md and its production reference. Make the next OneTake Shorts episode. Choose a fresh, verified topic that has not appeared in our series. Start with the story, cast, expressions, environment and a timed storyboard. Then build and verify a 1440 x 2560, 60 fps Blender Short with one uninterrupted camera, close framing, real parallax, a new score, expressive American male narration and synced captions. Use the Mail Express pilot for quality and pacing. Create a new world, action and ending. Use only authorized services and voices. Keep the files local and give me the exact output paths.
+
+Topic dena ho to end mein likho “This time explore how a mechanical music box plays a tune.”
+Revision ke liye likho “Resume the existing episode in episodes/<folder-name>. Keep its topic, camera and approved assets. Change only what I request.”
+
+KAUNSI FILE KAISA KAAM KARTI HAI
+
+MASTER.md                 Ek file mein complete brief aur practical direction.
+onetake-shorts/SKILL.md   Reusable skill. Iske scripts, assets aur references saath rakho.
+AGENTS.md                 Codex ke liye project brief.
+CLAUDE.md                 Claude ke liye project brief.
+MUSE.md                   Muse mein attach ya paste karne wala brief.
+ANTIGRAVITY.md            Antigravity mein attach ya paste karne wala brief.
+Example                   Original episode ka working Python aur Blender example.
+OneTake-Shorts-16x9.jpg   1920 x 1080 thumbnail.
+media/demo.mp4            Chhota playback sample. Master 2K file alag hai.
+SOURCES.md                Reference links aur view counts ki date.
+
+Yeh workflow aur working tools hain. Har app ki apni capabilities hain. Full render ke liye Blender ya bpy, FFmpeg, scene assets, file access aur authorized narration chahiye. Sirf markdown padhne se MP4 generate nahi hoti. Naye episode ke liye topic, research, writing, artwork, camera path, action aur audio dobara banane hain. Login, API key ya paid credits package mein nahi hain. App se file read karwa ke uske baad project start karo. Website sirf local hai.
+
+

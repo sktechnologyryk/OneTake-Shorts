@@ -1,0 +1,28 @@
+{
+  "topic": "Why a Giant Wheel Can Lift a Grand Piano Using Kettle Power",
+  "mechanism": "archimedes-balanced-rotating-boat-lift",
+  "status": "production",
+  "size": [1440, 2560],
+  "fps": 60,
+  "camera_count": 1,
+  "question": "How can one wheel lift a boat 24 metres using almost no energy, even with a grand piano on board?",
+  "wrong_guess": "A heavy boat (plus piano) on one side must unbalance the wheel and need a huge motor.",
+  "on_screen_change": "Boat floats into the lower gondola and pushes out its own weight of water; the wheel stays balanced and turns half a revolution while gears keep both gondolas level.",
+  "camera_travel": "Lower basin -> up the arm to the top booth -> around the wheel -> down to the gate spill -> gear train -> ride up with the gondola -> kettle bench -> top aqueduct face-off.",
+  "viewer_learns": "Archimedes: a floating boat displaces exactly its own weight of water, so both gondolas always weigh the same and the wheel needs only ~1.5 kWh per half-turn.",
+  "sources": [
+    {"url": "https://en.wikipedia.org/wiki/Falkirk_Wheel", "claims": [
+      "Rotating boat lift in Falkirk, Scotland, connecting the Forth and Clyde Canal and the Union Canal; opened 2002",
+      "Raises boats by 24 metres",
+      "Two water-filled caissons (gondolas); combined 500 tonnes of water and boats",
+      "Archimedes' principle: the water leaving the caisson weighs exactly the same as the boat",
+      "Ten hydraulic motors use 1.5 kWh per half-turn, roughly the same as boiling eight kettles",
+      "Gear train (fixed 8 m central gear, two idlers, ring gears on caissons) keeps caissons level"
+    ]},
+    {"url": "https://www.lindahall.org/about/news/scientist-of-the-day/the-falkirk-wheel", "claims": ["Eight-kettles comparison is the commonly quoted figure (treated as approximate: 'roughly')"]},
+    {"url": "https://www.asme.org/topics-resources/content/symbol-of-the-millennium-the-falkirk-wheel", "claims": ["Engineering background, balance of the two caissons"]},
+    {"url": "https://en.wikipedia.org/wiki/Archimedes", "claims": ["Archimedes lived c. 287-212 BC, i.e. over two thousand years ago"]}
+  ],
+  "fiction": "Angus, Nell, the grand piano, the tea bet and Nell pressing a single button are invented for comedy. Real rotation takes several minutes and is computer-controlled; the film compresses the turn.",
+  "beats": []
+}

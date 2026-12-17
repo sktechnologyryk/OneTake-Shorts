@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp
+episodes/*/delivery/frames/
+episodes/*/delivery/_*
+episodes/*/boards/_*
+episodes/*/delivery/*.mp4

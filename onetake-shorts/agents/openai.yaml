@@ -1,0 +1,4 @@
+interface:
+  display_name: "OneTake Shorts"
+  short_description: "Build original 2K 60 fps one-shot Blender explainers"
+  default_prompt: "Use $onetake-shorts to produce a new animated explainer with a single moving camera."
