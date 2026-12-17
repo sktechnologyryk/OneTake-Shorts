@@ -1,7 +1,7 @@
 {
   "topic": "Why a Giant Wheel Can Lift a Grand Piano Using Kettle Power",
   "mechanism": "archimedes-balanced-rotating-boat-lift",
-  "status": "production",
+  "status": "delivered (master_v3)",
   "size": [1440, 2560],
   "fps": 60,
   "camera_count": 1,
