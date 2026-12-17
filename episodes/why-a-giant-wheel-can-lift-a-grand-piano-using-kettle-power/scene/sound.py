@@ -233,15 +233,29 @@ def write(path, x):
 
 if __name__ == '__main__':
     mus = score(); sfx = effects(); v = voice_track()
-    # duck music under the narration
-    env = np.sqrt(np.convolve(v * v, np.ones(4800) / 4800, 'same'))
-    duck = 1 - .62 * np.clip(env / .05, 0, 1)
-    k = np.ones(9600) / 9600
-    duck = np.convolve(duck, k, 'same').astype('f')
+    # VOICE FIRST (user feedback ep1: voice too low, music too loud).
+    # 1) compress + level the voice so every word is loud and even
+    env = np.sqrt(np.convolve(v * v, np.ones(960) / 960, 'same')) + 1e-6
+    act = env > env.max() * .06
+    vr = np.sqrt(np.mean(v[act] ** 2))
+    thr = vr * .7; ratio = 3.
+    g = np.where(env > thr, (env / thr) ** (1 / ratio - 1), 1.)
+    g = np.convolve(g, np.ones(480) / 480, 'same')
+    v = v * g
+    v *= 10 ** (-16 / 20) / np.sqrt(np.mean(v[act] ** 2))          # speech RMS -16 dBFS before mastering
+    VR = 10 ** (-16 / 20)
+    # 2) music bed -18 dB under the voice, ducked a further 8 dB while anyone speaks
+    mus *= VR * 10 ** (-18 / 20) / (np.sqrt(np.mean(mus ** 2)) + 1e-9)
+    speech = np.convolve(act.astype('f'), np.ones(4800) / 4800, 'same') > .05
+    duck = np.where(speech, 10 ** (-8 / 20), 1.).astype('f')
+    duck = np.convolve(duck, np.ones(7200) / 7200, 'same').astype('f')   # 150 ms smooth attack/release
     mus *= duck[:, None]
-    sfx_d = sfx * (1 - .35 * (1 - duck))[:, None]
+    # 3) SFX: RMS of active effects -14 dB under the voice, also tucked under speech
+    sa = np.abs(sfx).max(1) > 1e-4
+    sfx *= VR * 10 ** (-14 / 20) / (np.sqrt(np.mean(sfx[sa] ** 2)) + 1e-9)
+    sfx_d = sfx * (.5 + .5 * duck / duck.max())[:, None]
     fade = np.minimum(1, (END - np.arange(L) / SR) / .6)[:, None]
-    mix = (mus * .55 + sfx_d * .8 + v[:, None] * 1.0) * fade
+    mix = (mus + sfx_d + v[:, None]) * fade
     mix /= max(1., np.abs(mix).max() / .95)
     write(os.path.join(SND, 'music.wav'), mus / (np.abs(mus).max() + 1e-9) * .9)
     write(os.path.join(SND, 'sfx.wav'), sfx / (np.abs(sfx).max() + 1e-9) * .9)

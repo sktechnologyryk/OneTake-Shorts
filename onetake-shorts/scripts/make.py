@@ -49,7 +49,7 @@ def loudnorm(snd):
     src, dst = snd / 'mixed_raw.wav', snd / 'mixed.wav'
     if dst.exists():
         dst.unlink()
-    f = 'loudnorm=I=-15:TP=-1.5:LRA=7'
+    f = 'loudnorm=I=-14:TP=-1.5:LRA=7'
     r = sp.run(['ffmpeg', '-hide_banner', '-i', str(src), '-af', f + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rfind('{'):r.stderr.rfind('}') + 1])
     f2 = f + ':measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (

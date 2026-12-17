@@ -3,6 +3,18 @@
 Read this before starting a new episode. It turns episode 1's trial and error into defaults.
 Goal: a new episode in one pass. Write the script, build it, run one draft scan, render the master once, then deliver.
 
+## USER FEEDBACK ON EPISODE 1 (2026-12-17), highest priority
+"Voice too low, music not good, video slow and boring. The reference channels are rewatchable."
+- **Audio, voice first (fixed in the template `sound.py`):** compress the voice and set it to −16 dBFS RMS; the music bed sits −18 dB under the voice and ducks another −8 dB
+  while anyone speaks; SFX −14 dB; master −14 LUFS / TP −1.5 (`make.py` sound stage). Check: mix RMS during speech minus RMS in gaps ≥ 10 dB.
+  Ep1 measured 1.9 dB before the fix (music ≈ voice) and 11.5 dB after. master_v4 = v3 video + the fixed mix.
+- **Music style:** a light, simple, upbeat comedy bed (plucks/marimba + soft kick/clap, steady 110-125 bpm, one catchy 4-bar motif).
+  No drones, no heavy brass and no tin whistle over speech. Changes come only on story turns (stop-time before the punchline, a hit on the reveal).
+- **Pace:** ep1 felt slow at ~170 wpm with 0.3-1 s pauses between lines. Target **200-230 wpm**, Kokoro speed ~1.15-1.2 (check clarity),
+  pauses ≤ 0.15 s except ONE 0.4-0.6 s beat before the punchline. Length 40-48 s.
+- **Energy:** a beat change every 1-1.5 s (a new subject, gag, expression or fast camera move). More gags: 3-5 escalating jokes, not one.
+  Characters act every second (idle, reactions, slapstick). Use rule-world / power hooks (research/viral-patterns.md) in the first sentence.
+
 ## STAGE GATES (user rule, 2026-12-17): never start a build directly
 1. **Gate 1, topics:** pitch 5 fresh topics using `templates/plan.md`, recommend one, and STOP for the user's choice.
 2. **Gate 2, plan:** write the full plan (script with word count, cast, set list with positions, beat/camera table, sound plan, metadata) and STOP for approval.
