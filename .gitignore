@@ -5,3 +5,8 @@ episodes/*/delivery/frames/
 episodes/*/delivery/_*
 episodes/*/boards/_*
 episodes/*/delivery/*.mp4
+# Owner rule (2026-12-17): GitHub holds only the reusable kit, code, guides and design sheets.
+# Rendered videos, .blend exports and audio renders are delivered in chat, never pushed (all regenerable with make.py).
+episodes/*/delivery/*.blend
+episodes/*/sound/*.wav
+episodes/*/boards/flight_*.jpg

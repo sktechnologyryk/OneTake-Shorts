@@ -12,8 +12,9 @@ import json, os, re, shutil, subprocess as sp, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VENV = Path(r'C:\xampp\htdocs\One Take\.venv\Scripts\python.exe')
-TTS = Path(r'C:\xampp\htdocs\One Take\.venv-tts\Scripts\python.exe')
+VENV = Path(os.environ.get('ONETAKE_PY') or ROOT.parent / '.venv' / 'Scripts' / 'python.exe')
+TTS = Path(os.environ.get('ONETAKE_TTS_PY') or ROOT.parent / '.venv-tts' / 'Scripts' / 'python.exe')
+os.environ.setdefault('ONETAKE_MODELS', str(ROOT.parent / 'models'))
 TEMPLATE = ROOT / 'episodes' / 'why-a-giant-wheel-can-lift-a-grand-piano-using-kettle-power' / 'scene'
 # reusable as-is; world.py / flight.py / lines.json are copied as the starting point to rewrite for the new topic
 KEEP = ['engine.py', 'actors.py', 'art.py', 'director.py', 'voice.py', 'sound.py', 'subs.py', 'sheets.py', 'env_sheet.py',

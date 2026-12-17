@@ -18,7 +18,9 @@ Goal: a new episode in one pass. Write the script, build it, run one draft scan,
 ## STAGE GATES (user rule, 2026-12-17): never start a build directly
 1. **Gate 1, topics:** pitch 5 fresh topics using `templates/plan.md`, recommend one, and STOP for the user's choice.
 2. **Gate 2, plan:** write the full plan (script with word count, cast, set list with positions, beat/camera table, sound plan, metadata) and STOP for approval.
-3. **Build:** only after approval run `make.py new → pre → draft scan → final` in one go. Stop only if a check fails.
+3. **Build:** after approval run `make.py new → pre → draft scan`.
+4. **Gate 3, 10-second preview:** render the first 10 s at full quality with audio (`python director.py 1440 ../delivery/preview_v1.mp4 0 10`), send it in chat and STOP for approval.
+5. **Final:** only after the preview is approved run `final`. Videos are delivered in chat, never pushed to GitHub.
 Why: planning on paper is cheap, while re-renders and re-builds burn credits and hours. Every decision must be settled before the first render.
 
 ## 0. Machine + tools (already installed; do not reinstall)
