@@ -1,21 +1,41 @@
 """One-command OneTake pipeline (Windows laptop setup). Run from the project root.
 
   python onetake-shorts/scripts/make.py new "Topic title" --mechanism some-mechanism
-      reserve the episode + copy the proven scene template from episode 1 (engine, rigs, director, sound, sheets...)
+      reserve the episode + copy the proven scene template from the newest episode (engine, rigs, director, sound, sheets...)
   python onetake-shorts/scripts/make.py EPISODE_DIR STAGE [STAGE ...]
       stages (in order):  voice art sheets env sound subs   -> preproduction + audio
                           draft scan                        -> 360 px draft + auto glitch scan (fix flight.py until clean)
                           master check scanm board blend    -> final 1440x2560 render, checks, storyboard, packed .blend
+                          cam                               -> camera collision check, NO render (~20 s); run after every camera edit
       shortcuts:  pre = voice art sheets env sound subs   |   final = master check scanm board blend   |   all = pre draft scan final
+  python onetake-shorts/scripts/make.py selftest      -> checks ffmpeg, Blender (bpy), GPU renderer and the voice model
 Each stage prints its result; the run stops at the first failure. Existing outputs are versioned (master_v1, v2, ...)."""
 import json, os, re, shutil, subprocess as sp, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VENV = Path(os.environ.get('ONETAKE_PY') or ROOT.parent / '.venv' / 'Scripts' / 'python.exe')
-TTS = Path(os.environ.get('ONETAKE_TTS_PY') or ROOT.parent / '.venv-tts' / 'Scripts' / 'python.exe')
-os.environ.setdefault('ONETAKE_MODELS', str(ROOT.parent / 'models'))
-TEMPLATE = ROOT / 'episodes' / 'why-a-giant-wheel-can-lift-a-grand-piano-using-kettle-power' / 'scene'
+TOOLS = ROOT / '.tools'          # created by INSTALL.bat (onetake-shorts/install/setup.ps1); git-ignored
+
+
+def _py(venv_dirs, env):
+    """Python of the first existing venv (Windows Scripts/python.exe or POSIX bin/python); env var wins."""
+    if os.environ.get(env):
+        return Path(os.environ[env])
+    for d in venv_dirs:
+        for rel in ('Scripts/python.exe', 'bin/python'):
+            if (d / rel).exists():
+                return d / rel
+    raise SystemExit(f'No Python env found for {env}. Run INSTALL.bat (or set {env}).')
+
+
+VENV = _py([TOOLS / 'py-render', ROOT.parent / '.venv'], 'ONETAKE_PY')
+TTS = _py([TOOLS / 'py-voice', ROOT.parent / '.venv-tts'], 'ONETAKE_TTS_PY')
+for _m in (TOOLS / 'models', ROOT.parent / 'models'):
+    if (_m / 'kokoro-v1.0.onnx').exists():
+        os.environ.setdefault('ONETAKE_MODELS', str(_m))
+        break
+# newest proven episode = the template for new ones (cast variants, fast-speech aligner, voice-first mix)
+TEMPLATE = ROOT / 'episodes' / 'in-this-town-one-penny-controls-time' / 'scene'
 # reusable as-is; world.py / flight.py / lines.json are copied as the starting point to rewrite for the new topic
 KEEP = ['engine.py', 'actors.py', 'art.py', 'director.py', 'voice.py', 'sound.py', 'subs.py', 'sheets.py', 'env_sheet.py',
         'test_world.py', 'boardsheet.py', 'project.py', 'world.py', 'flight.py', 'lines.json', 'Poppins-ExtraBold.ttf', 'OFL.txt']
@@ -117,10 +137,29 @@ def new(topic, mechanism):
     print('mouth/prop textures in scene/art.py, sheet captions in sheets.py, beats in boardsheet.py, OUT name in project.py.')
 
 
+def selftest():
+    ok = True
+    def step(name, cmd, py=None):
+        nonlocal ok
+        r = sp.run(([str(py)] if py else []) + cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf8', errors='replace')
+        good = r.returncode == 0
+        ok &= good
+        print(('  OK    ' if good else '  FAIL  ') + name + ('' if good else '\n' + (r.stdout + r.stderr)[-800:]), flush=True)
+    step('ffmpeg', ['ffmpeg', '-hide_banner', '-version'])
+    step('Blender bpy ' + '+ numpy', ['-c', 'import bpy, numpy; print(bpy.app.version_string)'], VENV)
+    step('GPU renderer (moderngl)', ['-c', 'import sys; sys.path.insert(0, r"%s"); import os; os.chdir(r"%s"); from engine import Engine; Engine(64); print("ok")' % (TEMPLATE, TEMPLATE)], VENV)
+    step('voice model (Kokoro)', ['-c', 'import os, kokoro_onnx; m=os.environ["ONETAKE_MODELS"]; k=kokoro_onnx.Kokoro(m+"/kokoro-v1.0.onnx", m+"/voices-v1.0.bin"); '
+                                  'x,sr=k.create("Ready.", voice="am_puck", speed=1.1, lang="en-us"); assert len(x)>1000; print(sr)'], TTS)
+    print('SELFTEST', 'PASSED' if ok else 'FAILED')
+    raise SystemExit(0 if ok else 1)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
         print(__doc__); raise SystemExit
+    if a[0] == 'selftest':
+        selftest()
     if a[0] == 'new':
         mech = a[a.index('--mechanism') + 1]
         new(a[1], mech)

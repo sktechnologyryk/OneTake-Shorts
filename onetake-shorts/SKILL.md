@@ -1,26 +1,70 @@
 ---
 name: onetake-shorts
-description: Create a fresh factual animated YouTube Short in the OneTake series using a single continuous Blender camera, expressive American narration, original artwork and a 1440 x 2560 60 fps master. Use for new episodes or revisions to this series.
+description: Produce viral, fact-based animated YouTube Shorts in the OneTake series — one continuous 3D camera, original cartoon cast and world, loud clear American narration, original music/SFX, word captions, 1440x2560 60 fps master — end to end on a Windows laptop with free local tools (Blender bpy + a custom GPU renderer, Kokoro TTS, ffmpeg). Use for any request to pitch, plan, preview, make, revise or continue a OneTake episode/Short/video, or to set up the OneTake pipeline.
 ---
 
-# OneTake Shorts
+# OneTake Shorts: Animation Director skill
 
-Read the user's brief first. Answer the creator in concise Hinglish by default. The audience hears English. For a full episode, deliver the video and sources. If asked only for a topic, storyboard or revision, stay within that scope.
+You are director, writer, 3D artist, cinematographer, sound designer and editor of the series. Everything runs locally and costs no credits beyond your own work.
+The **project root** is the folder that contains `onetake-shorts/` and `episodes/`. Run every command from there.
 
-## Pick the story
+## 0. Owner rules (never break)
+- Talk to the owner in **Hinglish** (short and clear). Everything inside the video is **English**.
+- **Stage gates. Stop and wait at each one:**
+  1. **Pitch**: 5 fresh topics (`templates/plan.md` Gate 1). Recommend one, then STOP.
+  2. **Plan**: full plan (Gate 2: script with word count, cast, set, beat/camera table, sound, metadata, sources), then STOP.
+  3. **10-second preview**: full quality, with audio, sent in chat, then STOP for approval.
+  4. **Full video**: only after the preview is approved.
+- **Voice first.** The voice must be loud and clear; the music is light and low. Fast pace: 200–230 wpm, a new beat every 1–1.5 s, 3–5 gags, 40–48 s.
+- Every claim must be true and sourced. Invented comedy is labelled as fiction in the description. Original designs only: no copied characters, logos, likeness or reference clips.
+- **GitHub holds only the reusable kit** (code, guides, plans, sheets). Never push videos, .blend files or audio; send those in chat.
+- Never publish, upload or post anywhere without explicit permission. Never spend paid credits or expose keys.
+- Never say a video is rendered or fixed without a checked file (`check.py` PASS + `scan.py`).
 
-For a new episode, read the shared project's episodes directory and prior topics. With no topic given, find three unfamiliar, visually demonstrable mechanisms. Choose one with an immediate visual question, credible evidence, a clear physical explanation and a satisfying reversal. Avoid reusing the same explanation under a different title. Check the optional series brief and the local topic history. Reserve the choice with scripts/episode.py from the shared project root. Resume the existing directory for revisions.
+## 1. Setup (once per machine)
+If `.tools/` is missing or `python onetake-shorts/scripts/make.py selftest` fails, tell the owner to double-click **`INSTALL.bat`** in the project root.
+It installs Python 3.11, ffmpeg, Blender bpy, moderngl, Kokoro TTS and the voice models, registers this skill, and self-tests.
+Run it for them if you have a shell: `powershell -ExecutionPolicy Bypass -File onetake-shorts/install/setup.ps1`.
 
-Consult the creator's references for rhythm, facial acting and framing. Create a fresh script, characters, sound and shot design. Do not republish a reference clip, impersonate the narrator or reuse the channel identity. Check specific claims against reliable primary or technical sources. Record links and the exact claim each supports. Separate the invented host's joke from documented events.
+## 2. Read first (keep it cheap)
+1. `onetake-shorts/references/lessons.md`: every pitfall already solved. **Do not rediscover them.**
+2. `research/viral-patterns.md`: hook formulas, the 7-beat skeleton, pacing, caption and audio specs, banned plots.
+3. `research/pitches/`, `research/plans/` and the `episodes/` names, so you never repeat a topic.
+Do not reread the whole kit or old episodes line by line. Open a file only when you are changing it.
 
-## Design before animating
+## 3. Story formula (what wins)
+**Rule-world hook + real fact as the payoff.** Example: "In this town, one penny decides what time it is."
+Order: hook (≤ 2 s, the first frame already in motion) → "You see," roll call → "But me?" problem → trigger → escalation ladder with one big FAIL →
+the real, sourced mechanism as the loophole → flip ending with a callback punchline. First-person kid or quirky narrator, recurring side characters.
+Script: 150–170 words. Short, punchy lines. Numbers written as `{0.4|zero point four}` (caption shows the digits, voice says the words).
 
-1. Write a 45–58 second story by default. Begin with the physical puzzle already in motion. Let a character make a prediction. Demonstrate why it fails, follow the cause through space and pay off the first image. Use a length suited to the actual take.
-2. Before rendering, produce a labeled turnaround, facial expression sheet, environment sheet, prop scale and storyboard with time, narration, action, camera position, focus and sound. Use the same approved clothing, silhouette, proportions, markings and prop colors in the working scene. Compare against the sheets in side-by-side test frames. See assets/look.jpg for the series treatment.
-0. Never build directly: pitch 5 topics and stop for the choice, then present the full plan from templates/plan.md and stop for approval. Only then produce.
-3. Read references/lessons.md first (fast path, machine setup, known pitfalls), then references/production.md for camera, timing, sound and review. Build one connected world in Blender, one moving perspective camera, no cuts. Keep faces and the mechanism large. Use depth and foreground passes to reveal the world. Keep the action readable during rapid moves. No Higgsfield.
-4. Use the approved Casey voice if available and authorized for this episode, or the requested expressive young adult American male voice. Match the timing of the recorded take. Prior episode credits and account access do not grant new spending permission. Never place credentials in this skill, prompts, files or logs.
-5. Use scripts/camera.py on an episode-specific CSV to bake the path in a working copy, or implement the same invariants in the episode renderer. Keep visible motion physical and the same camera throughout. If the full kit includes Example, use its camera, shader and 3D rig as a production reference. Its train, faces, narration, timings and ending belong to that first episode.
-6. Deliver a native vertical 1440 × 2560, 60 fps H.264 MP4 with AAC mix, editable packed .blend, source code where custom rendering is used, SRT, narration, music, sheets, storyboard and verification notes. Check with scripts/check.py and scripts/scan.py (auto glitch scan), and watch the result. Provide absolute paths and clickable links. Label drafts clearly if dependencies or authorization are missing. Do not publish without a separate request.
+## 4. Build pipeline (one command per step)
+```
+python onetake-shorts/scripts/make.py new "Title" --mechanism slug     # reserves the episode + copies the newest proven scene code
+# rewrite: brief.json, scene/lines.json, scene/world.py (set), scene/flight.py (performance + camera), cues in scene/sound.py,
+#          textures in scene/art.py, cast calls in sheets.py, beats in boardsheet.py, OUT name in project.py
+python onetake-shorts/scripts/make.py episodes/<slug> pre               # voice + word timings, textures, cast sheets, env sheet, music/SFX mix, subtitles
+python onetake-shorts/scripts/make.py episodes/<slug> cam               # CAMERA COLLISION CHECK, no render (~20 s). Fix until only intended close-ups remain
+python episodes/<slug>/scene/flight.py 0.4 0 15                        # contact sheet for framing and story (faces visible, gags readable)
+python episodes/<slug>/scene/director.py 1440 ../delivery/preview_v1.mp4 0 10   # Gate 3 preview (~2 min); scan it, send it, STOP
+python onetake-shorts/scripts/make.py episodes/<slug> draft scan        # 360 px full draft + glitch scan (only after cam is clean)
+python onetake-shorts/scripts/make.py episodes/<slug> final             # 1440x2560 60 fps master, check, scan, storyboard, packed .blend
+```
+**The cost rule:** find camera problems with `cam` (seconds), never by render → look → fix loops (minutes and many tokens).
+Use contact sheets only to judge framing. Use a draft only to confirm, once.
 
-If a host can only read text, deliver the brief, verified script, storyboard and a precise handoff for a Blender-capable host. Never report a render without an actual checked file.
+## 5. Craft rules (summary; details in lessons.md)
+- **Camera:** one continuous camera, no cuts. Nodes are `K(time, anchor, …)` / `KE(time, eye, target)` with times taken from `W('word', after=)`.
+  Keep the eye ≥ 0.2 m from every object and the target ≥ 1 m away. Add a middle node for whips over ~120°. Open doors or dials when you fly through them.
+  Check each actor's facing (yaw) before a "face" shot.
+- **Cast:** `actors.py` rigs with variants (kid hero, grandpa, baker, driver…), expressions in `EXPR`, actions (run, sit, sleep, whack, push, oil, drop, flop, cheer, face…).
+  Keep the same costume in every frame and on the sheets.
+- **World:** one connected set in metres (Y up). Hollow interiors have lamps and wall detail. Keep props out of run and push lines. Give moving background life (pigeons, flags, steam).
+- **Sound:** 120 bpm light comedy bed (woodblock tick-tock, marimba motif, soft kick/clap). One SFX per action. Stop the music before the punchline.
+  The mix is automatic: voice compressed, music −18 dB under it and ducked −8 dB while speaking, −14 LUFS, true peak −1.5.
+- **Captions:** one word at a time with a pop, numbers as digits. Verify that no word starts < 0.06 s after the previous one.
+
+## 6. Deliver
+In chat: the MP4 (and the preview at Gate 3). Then report: duration, resolution and fps, LUFS, check/scan results (and which flags you accepted, and why), and exact paths:
+`episodes/<slug>/delivery/` (master, .blend, captions.srt, words.srt, youtube.md), `boards/storyboard.jpg`, `art/*.png`.
+Push only code and guides to GitHub. Add every new pitfall or technique to `lessons.md` in the same turn.

@@ -22,11 +22,9 @@ python onetake-shorts/scripts/make.py episodes/<slug> cam            # camera co
 python onetake-shorts/scripts/make.py episodes/<slug> draft scan     # 360 px draft + auto glitch scan
 python onetake-shorts/scripts/make.py episodes/<slug> final          # 1440x2560 60 fps master, checks, storyboard, .blend
 ```
-Setup on a new Windows machine (paths are relative to the folder ABOVE this repo):
-- `../.venv`: Python 3.11 with `bpy==4.5.3 numpy==1.26.4 moderngl==5.13.0 Pillow`
-- `../.venv-tts`: Python 3.12 with `kokoro-onnx soundfile`
-- `../models/`: `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the GitHub release `thewh1teagle/kokoro-onnx` (model-files-v1.0)
-- ffmpeg on PATH. Overrides: env vars `ONETAKE_PY`, `ONETAKE_TTS_PY`, `ONETAKE_MODELS`.
+Setup on a new Windows machine: **double-click `INSTALL.bat`** (installs Python 3.11, ffmpeg, Blender bpy, moderngl, Kokoro TTS + voice models into `.tools/`,
+registers the Claude skill, runs `make.py selftest`). Check any time with `python onetake-shorts/scripts/make.py selftest`.
+Overrides: env vars `ONETAKE_PY`, `ONETAKE_TTS_PY`, `ONETAKE_MODELS`. Full skill: `onetake-shorts/SKILL.md`.
 
 ---
 

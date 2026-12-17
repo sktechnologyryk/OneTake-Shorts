@@ -8,7 +8,7 @@ import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 HERE = Path(__file__).resolve().parent
-MODELS = Path(os.environ.get('ONETAKE_MODELS', r'C:\xampp\htdocs\One Take\models'))
+MODELS = Path(os.environ.get('ONETAKE_MODELS') or HERE.parents[2] / '.tools' / 'models')
 k = Kokoro(str(MODELS / 'kokoro-v1.0.onnx'), str(MODELS / 'voices-v1.0.bin'))
 # Young, energetic American male narrator: blend of two American male styles.
 narr = .35 * k.get_voice_style('am_michael') + .65 * k.get_voice_style('am_puck')

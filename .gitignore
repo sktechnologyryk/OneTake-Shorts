@@ -10,3 +10,6 @@ episodes/*/delivery/*.mp4
 episodes/*/delivery/*.blend
 episodes/*/sound/*.wav
 episodes/*/boards/flight_*.jpg
+
+# local tools installed by INSTALL.bat (Python envs, ffmpeg-free models)
+.tools/
