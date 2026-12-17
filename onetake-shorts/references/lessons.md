@@ -3,6 +3,12 @@
 Read this before starting a new episode. It turns episode 1's trial and error into defaults.
 Goal: a new episode in one pass. Write the script, build it, run one draft scan, render the master once, then deliver.
 
+## STAGE GATES (user rule, 2026-12-17): never start a build directly
+1. **Gate 1, topics:** pitch 5 fresh topics using `templates/plan.md`, recommend one, and STOP for the user's choice.
+2. **Gate 2, plan:** write the full plan (script with word count, cast, set list with positions, beat/camera table, sound plan, metadata) and STOP for approval.
+3. **Build:** only after approval run `make.py new → pre → draft scan → final` in one go. Stop only if a check fails.
+Why: planning on paper is cheap, while re-renders and re-builds burn credits and hours. Every decision must be settled before the first render.
+
 ## 0. Machine + tools (already installed; do not reinstall)
 - Laptop: i5-8365U, 8 GB RAM, Intel UHD 620 (OpenGL 3.3 OK), Windows 11. Use Git Bash paths `/c/xampp/htdocs/One Take/...`.
 - Render/bpy venv: `/c/xampp/htdocs/One Take/.venv/Scripts/python` (Python 3.11, bpy 4.5.3, numpy 1.26, moderngl, Pillow).
@@ -20,7 +26,7 @@ Copy `episodes/why-a-giant-wheel-.../scene/` into the new episode and replace th
 
 ## 2. Order of work (cheapest first)
 0. Prefer the one-command pipeline in §2a; the steps below are what it runs.
-1. Topic + sources → `brief.json`, check `research/competitors.md` used list, reserve with `scripts/episode.py`.
+1. Gate 1 + Gate 2 (templates/plan.md) approved by the user → `brief.json`, check `research/competitors.md` used list, reserve with `scripts/episode.py`.
 2. `lines.json` → `voice.py` → `words.json` gives the real timings. Time everything (camera nodes, sound cues, actions) from words.json, never guesses.
 3. `world.py`. Check it with `test_world.py` (6 fixed views, 360 px wide). Fix the geometry before any camera work.
 4. `sheets.py` + `env_sheet.py` → art sheets (render from the film rig = automatic consistency).
