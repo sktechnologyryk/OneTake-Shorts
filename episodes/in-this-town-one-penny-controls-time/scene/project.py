@@ -1,11 +1,11 @@
 """Export the editable, self-contained Blender project (one camera, packed textures + soundtrack).
-python project.py [KEY_STEP]   -> ../delivery/FalkirkWheel-OneTake.blend
-Static set = real objects. Every moving part (wheel, boat, piano, Angus, Nell, water FX) is keyed
+python project.py [KEY_STEP]   -> ../delivery/PennyClock-OneTake.blend
+Static set = real objects. Every moving part (pendulum, pennies, gears, dial, bus, doors, cast, pigeons) is keyed
 every KEY_STEP frames (default 3 = 20 keys/s, Bezier-smoothed); the camera is keyed on every frame."""
 import sys
 from pathlib import Path
 from functools import lru_cache
-OUT = Path(__file__).resolve().parent.parent / 'delivery' / 'FalkirkWheel-OneTake.blend'
+OUT = Path(__file__).resolve().parent.parent / 'delivery' / 'PennyClock-OneTake.blend'
 if OUT.exists():
     raise FileExistsError(OUT)
 from director import *
@@ -81,7 +81,7 @@ def curve(o, key, i, x, y):
     p = f.keyframe_points; p.add(len(x)); p.foreach_set('co', np.column_stack([x, y]).astype('f').ravel()); f.update()
 
 
-setc = group('Falkirk set (static)')
+setc = group('Penny Clock town + tower (static)')
 for k, v in static().items():
     for i, r in enumerate(v):
         obj(k, r, setc, 'set %s %d' % (k, i))
@@ -96,7 +96,7 @@ for n in frames:
     samples.append(frame((n + .5) / 60))
     if n % 600 == 0:
         print('sampled', n, flush=True)
-dyn = group('Action (wheel, boat, piano, Angus, Nell, water)')
+dyn = group('Action (pendulum, pennies, bus, hero, Grandpa, baker, driver)')
 for k in sorted(set().union(*(s.keys() for s in samples))):
     arrs = [s.get(k, np.zeros((0, 19), 'f')) for s in samples]
     v = np.zeros((len(x), max(map(len, arrs)), 19), 'f')

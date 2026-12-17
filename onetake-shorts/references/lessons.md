@@ -130,3 +130,11 @@ Run `final` in the background. Commit + push after `pre`, after a clean scan, an
 - **New cast rigs:** `actors.py` supports variants: G (grandpa costume on the Angus rig), K (baker on the Nell rig), D (bus driver), H (kid hero, 0.7 body scale, 1.22× head).
   New actions: run, sit, sleep, whack, oil, drop, flop, face, bread, flip, wave; props: wrench, oil, coin.
 - **Gate 3 preview:** `python director.py 1440 ../delivery/preview_v1.mp4 0 10` takes ~2 min. Run scan.py on it before sending.
+
+- **CAMERA CHECK FIRST (biggest time/credit saver):** after writing or editing camera nodes, run `make.py episodes/<slug> cam` (camcheck.py, ~20 s, no rendering).
+  It lists INSIDE (eye in an object), GRAZE (eye < 0.18 m from an object) and NEAR (target < 1 m: a whip-pan flat frame) ranges, with the object type.
+  Fix everything except intended prop close-ups, re-run until clean, and only THEN render a draft. Do not loop on contact sheets and drafts to find collisions;
+  use contact sheets only to judge framing and story (is the face visible, is the gag readable).
+- **Framing rules learned on ep2:** check the actor's yaw before placing a "face" camera (the hero faced away from the gears by mistake → back-of-head shots).
+  Keep props (crates, posts, shelters) out of the run and push lines. Big dark interiors need lamps and wall detail, or the scanner flags them as flat.
+  When the camera exits through a dial or window, aim at something with detail (houses), not the sky.

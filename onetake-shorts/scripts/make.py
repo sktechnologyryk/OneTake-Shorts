@@ -20,7 +20,7 @@ TEMPLATE = ROOT / 'episodes' / 'why-a-giant-wheel-can-lift-a-grand-piano-using-k
 KEEP = ['engine.py', 'actors.py', 'art.py', 'director.py', 'voice.py', 'sound.py', 'subs.py', 'sheets.py', 'env_sheet.py',
         'test_world.py', 'boardsheet.py', 'project.py', 'world.py', 'flight.py', 'lines.json', 'Poppins-ExtraBold.ttf', 'OFL.txt']
 GROUPS = {'pre': ['voice', 'art', 'sheets', 'env', 'sound', 'subs'], 'final': ['master', 'check', 'scanm', 'board', 'blend']}
-GROUPS['all'] = GROUPS['pre'] + ['draft', 'scan'] + GROUPS['final']
+GROUPS['all'] = GROUPS['pre'] + ['cam', 'draft', 'scan'] + GROUPS['final']
 
 
 def run(cmd, cwd, py=VENV):
@@ -78,6 +78,9 @@ def stage(name, ep):
             loudnorm(snd)
     elif name == 'subs':
         code, _ = run(['subs.py'], sc)
+    elif name == 'cam':
+        code, _ = run([ROOT / 'onetake-shorts/scripts/camcheck.py', ep, '--fps', 15], ROOT)
+        code = 0  # review the listed ranges; fix INSIDE/GRAZE before rendering anything
     elif name == 'draft':
         out = next_version(dl, '_draft')
         code, _ = run(['director.py', 360, out], sc)

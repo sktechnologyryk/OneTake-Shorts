@@ -23,7 +23,7 @@ TRAY_D = 5.2            # tray distance below pivot (tray at y 32.4)
 TRAY_Z = .42            # the tray sits on a bracket in front of the rod
 
 ROOM_Y = 30.            # clock-room floor
-CRATE = V(-1.9, ROOM_Y + .15, .6)
+CRATE = V(-2.8, ROOM_Y + .15, -.35)
 BENCH = V(-3.2, 0, 9.5)
 STOP = V(5.5, 0, 13.0)
 BAKERY = V(-9.5, 0, 6.5)
@@ -103,7 +103,10 @@ def static():
     b.q(0, h1 / 2, -hw + t + .01, TW - 2 * t, h1, .02, 'D9C49A')
     # trim bands, corner buttresses, slit windows (outside)
     for y in (3.4, 12, 20, 29.6, 38.6):
-        b.q(0, y, 0, TW + .5, .5, TW + .5, trim if y in (29.6, 38.6) else stoned)
+        c = trim if y in (29.6, 38.6) else stoned
+        for k in (-1, 1):   # a ring of four strips on the OUTSIDE only (the shaft stays open for the camera)
+            b.q(0, y, k * (hw + .05), TW + .5, .5, .4, c)
+            b.q(k * (hw + .05), y, 0, .4, .5, TW + .5, c)
     for kx in (-1, 1):
         for kz in (-1, 1):
             b.q(kx * hw, h1 / 2, kz * hw, 1., h1 + .2, 1., stoned)
@@ -127,7 +130,7 @@ def static():
     b.cyl(0, h1 + 12.6, 0, .12, 1.6, .12, trim, .3)
     b.ball(0, h1 + 13.4, 0, .4, .4, .4, trim, .5)
     # side and back dials (static decorative; front dial animates)
-    for yaw in (pi / 2, -pi / 2, pi):
+    for yaw in (-pi / 2, pi):
         with b.pose(0, DIAL_Y, 0, yaw=yaw):
             b.b(0, 0, hw + .05, 6.6, 6.6, .2, trim)
             panel(b, 'dial', 0, 0, hw + .17, 6.0, depth=.03)
@@ -143,6 +146,16 @@ def static():
         with b.pose(0, y, 0, yaw=a):
             b.b(0, -.1, 2.75, 1.0, .2, 1.4, 'B08A5C')
             b.cyl(.0, .45, 3.35, .05, 1.0, .05, iron)
+    # shaft walls: stone courses, wall lamps and slit windows so the climb reads clearly
+    for y in np.arange(1.5, ROOM_Y, 1.5):
+        for k in (-1, 1):
+            b.b(k * (hw - t - .02), y, 0, .04, .12, TW - 2 * t, 'C2A878')
+            b.b(0, y, k * (hw - t - .02), TW - 2 * t, .12, .04, 'C2A878')
+    for j, y in enumerate(np.arange(3.0, ROOM_Y, 3.0)):
+        a_ = j * pi / 2 + .6
+        x, z = (hw - t - .15) * np.sign(sin(a_)), (hw - t - .15) * np.sign(cos(a_))
+        b.ball(x, y + 1.2, z, .35, .35, .35, 'FFD58A', 2.2)
+        b.b(x * .99, y - .2, z * .99, .5 if abs(x) < abs(z) else .06, 1.6, .06 if abs(x) < abs(z) else .5, '9FD0F0', .9)
     # handrail posts' rail every few steps
     for i in range(0, n, 4):
         a = i * 2 * pi / 16; y = (i + 1) * ROOM_Y / n
@@ -251,7 +264,7 @@ def dial(b, minute_a, hour_a, open_=1.):
             b.ball(0, 1.6, 0, .4, .4, .06, iron)
         b.cyl(0, 0, .32, .3, .1, .3, brass, .3, ax=pi / 2)
         # back of the dial (seen from inside the clock room): glowing glass
-        b.b(0, 0, -.12, 6.0, 6.0, .04, 'FFF0C8', 1.2)
+        b.b(0, 0, -.12, 6.0, 6.0, .04, 'F2E2B8', .45)
         with b.pose(0, 0, -.16, az=-minute_a):
             b.b(0, 1.25, 0, .22, 2.7, .03, '3A3228')
         with b.pose(0, 0, -.17, az=-hour_a):

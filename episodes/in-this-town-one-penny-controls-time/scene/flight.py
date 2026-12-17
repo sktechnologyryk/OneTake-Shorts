@@ -98,7 +98,7 @@ def clock_hands(t):
 
 def pennies(t):
     n = 5 + (t >= T_PENNY) + (t >= T_ADD + .45)
-    n += sum(1 for i in range(10) if t >= T_TEN + .16 * i + .3)
+    n += sum(1 for i in range(10) if t >= T_TEN + .12 * i + .3)
     return int(n)
 
 
@@ -109,7 +109,7 @@ def flying_coins(t):
         f = U(t, -.1, T_PENNY + .1)
         tp = tray_pos(T_PENNY)
         out.append((tp + V(0, .06 + 5 * (1 - f) ** 2 * .45 + .2 * (1 - f), 0), t * 14))
-    throws = [T_ADD] + [T_TEN + .16 * i for i in range(10)]
+    throws = [T_ADD] + [T_TEN + .12 * i for i in range(10)]
     for t0 in throws:
         if t0 < t < t0 + .45:
             f = (t - t0) / .45
@@ -153,6 +153,7 @@ SPIRAL = lambda i: V(2.75 * sin(i * 2 * pi / 16), (i + 1) * ROOM_Y / 96 + .02, 2
 FLOOR = ROOM_Y + .15
 GEAR_SPOT = V(-2.45, FLOOR, -1.25)
 PUSH_SPOT = V(-1.75, FLOOR, -.45)
+GEAR_YAW = 2.44                 # facing the big gear
 
 
 def hero(t):
@@ -181,30 +182,30 @@ def hero(t):
         return p, i * 2 * pi / 16 + pi / 2, 'run', 'determined', (0, .3), 0., t * 3., None
     if t < T_PUSH - .1:
         nothing = t > W('Nothing.')
-        return GEAR_SPOT, pi + .55, 'shrug' if nothing else 'whack', 'deadpan' if nothing else 'determined', (0, .4), U(t, W('Nothing.'), .6) if nothing else U(t, T_WHACK, 1.2), None, 'wrench'
+        return GEAR_SPOT, GEAR_YAW, 'shrug' if nothing else 'whack', 'deadpan' if nothing else 'determined', (0, .4), U(t, W('Nothing.'), .6) if nothing else U(t, T_WHACK, 1.2), None, 'wrench'
     if t < T_HIT:
         f = S(t, T_PUSH - .1, .4)
         return mix(GEAR_SPOT, PUSH_SPOT, f), pi / 2, 'push', 'determined' if t < T_HIT - .5 else 'shock', (0, 0), 0., (t * 2) if f < 1 else None, None
     if t < T_OIL - .1:
         f = S(t, T_HIT, .3)
-        return PUSH_SPOT - V(.75 * f, 0, 0), pi / 2, 'flop', 'shock', (0, .4), U(t, T_HIT, .3), None, None
+        return PUSH_SPOT - V(.45 * f, 0, 0), pi / 2, 'flop', 'shock', (0, .4), U(t, T_HIT, .3), None, None
     if t < T_SAW - .2:
         f = S(t, T_OIL - .1, .35)
         ex = 'smug' if t < T_SLOW else 'shock' if t < T_SLOW + .6 else 'panic'
-        return mix(PUSH_SPOT - V(.75, 0, 0), GEAR_SPOT, f), pi + .55, 'oil', ex, (0, .3), U(t, T_OIL, 1.), None, 'oil'
+        return mix(PUSH_SPOT - V(.45, 0, 0), GEAR_SPOT, f), GEAR_YAW, 'oil', ex, (0, .3), U(t, T_OIL, 1.), None, 'oil'
     on = CRATE + V(0, .6, 0)
     if t < T_ADD - .3:
         f = S(t, T_SAW - .2, .35)
-        yaw = pi / 2 - .15
+        yaw = 1.30
         ex = 'shock' if t < W('stack') else 'grin' if t < W("That's") else 'smug'
         return mix(GEAR_SPOT, on, f), yaw, 'idle' if t < W("That's") else 'point', ex, (.4, .7), U(t, W("That's"), .8), None, None
     if t < T_EXCEPT:
         ex = 'determined' if t < T_SOLVED - .2 else 'proud'
         act = 'drop' if t < T_SOLVED - .3 else 'cheer'
-        return on, pi / 2 - .15, act, ex, (.5, .7), U(t, T_ADD - .3, 6.) if act == 'drop' else U(t, T_SOLVED - .3, .5), None, 'coin' if act == 'drop' else None
+        return on, 1.30, act, ex, (.5, .7), U(t, T_ADD - .3, 6.) if act == 'drop' else U(t, T_SOLVED - .3, .5), None, 'coin' if act == 'drop' else None
     if t < T_YEAR + 1.2:
         ex = 'sheepish' if t < W('four', 1) else 'panic'
-        return on, pi / 2 - .5, 'face' if t > W('four', 1) else 'shrug', ex, (0, 0), U(t, T_EXCEPT, .5), None, None
+        return on, 1.0, 'face' if t > W('four', 1) else 'shrug', ex, (0, 0), U(t, T_EXCEPT, .5), None, None
     if t < 41.0:
         return None
     return V(-1.5, 0, 10.9), -pi / 2 - .45, 'idle', 'deadpan', (-.6, -.4), 0., None, None
@@ -323,34 +324,35 @@ KE(14.32, (0, 4.5, .95), (0, 13.0, -1.6), 72, 0)
 KE(14.62, (0, 22.0, .95), (0, 30.0, -1.7), 72, 0)
 KE(14.98, (.3, 31.85, 1.0), (-1.7, 31.1, -1.9), 58, 0)
 # 5. whack, bong, nothing; push, it pushes back; oil, big mistake, look out at the late town
-KE(T_WHACK + .3, (-.75, 31.6, .45), (-2.0, 31.1, -1.8), 50, -3)
-KE(T_BONG2, (-.7, 31.55, .35), (-2.0, 31.2, -1.9), 52, 4)
-K(W('Nothing.') + .1, 'H', 0, -.05, 0, 1.45, 15, .05, 44, 0)
-KE(T_PUSH + .3, (-2.9, 31.9, 2.2), (-.8, 31.2, -.3), 50, 0)
-KE(T_HIT - .3, (-3.2, 30.75, 1.3), (-1.0, 31.3, -.3), 54, -4)
-KE(T_HIT + .25, (-3.25, 30.7, 1.25), (-2.1, 30.6, -.4), 56, 3)
-K(T_OIL + .35, 'H', .2, -.2, 0, 1.8, 20, .3, 46, 0)
-K(T_SLOW + .2, 'H', 0, 0, 0, 1.4, 10, .1, 42, 0)
-KE(W('whole') - .05, (3.1, 32.6, .3), (16.0, 22.0, 9.0), 58, 0)
-KE(W('late.', after=19) + .15, (3.7, 32.55, .2), (14.0, 1.0, 15.0), 52, 0)
+KE(T_WHACK + .3, (-.2, 32.9, 1.4), (-2.0, 31.2, -1.9), 50, -3)
+KE(T_BONG2, (-.15, 32.95, 1.3), (-2.0, 31.3, -2.0), 52, 4)
+K(W('Nothing.') + .1, 'H', 0, -.05, 0, 1.9, 110, .1, 46, 0)
+KE(T_PUSH + .3, (-.2, 32.3, 1.7), (-1.75, 31.1, -.45), 50, 0)
+KE(T_HIT - .3, (-.4, 31.95, 1.9), (-1.6, 31.2, -.45), 54, -4)
+KE(T_HIT + .25, (-.5, 31.25, 1.6), (-2.1, 30.8, -.45), 56, 3)
+K(T_OIL + .35, 'H', .2, -.2, 0, 1.8, 105, .3, 46, 0)
+K(T_SLOW + .2, 'H', 0, 0, 0, 1.4, 118, .1, 42, 0)
+K(W('whole') - .05, 'H', 0, -.1, 0, 2.3, 95, .45, 50, 0)
+KE(W('late.', after=19) + .15, (.9, 32.3, -.2), (-1.6, 31.3, -1.4), 50, 2)
 # 6. "Then I saw it": the penny stack; the plaque; one penny = +0.4 s
 KE(T_SAW + .1, (2.6, 32.7, .7), (0, 32.4, 0), 50, 0)
 K(W('stack') + .1, 'T', 0, .05, 0, 1.25, 40, .35, 44, 0)
 K(W('right') + .1, 'T', 0, .03, 0, .75, 20, .22, 40, -3)
-KE(W("That's") + .35, (-1.2, 32.8, 1.75), (-3.45, 32.75, 1.7), 50, 0)
-KE(W('London.') + .2, (-1.35, 32.8, 1.65), (-3.45, 32.75, 1.7), 48, 0)
-K(T_ADD + .1, 'T', -.3, .1, 0, 1.6, -35, .5, 46, 0)
+KE(W("That's") + .35, (-.35, 32.8, 1.8), (-3.45, 32.75, 1.7), 50, 0)
+KE(W('London.') + .2, (-.5, 32.8, 1.7), (-3.45, 32.75, 1.7), 48, 0)
+KE(W('London.') + .7, (-.2, 33.7, 2.3), (0, 32.4, .4), 50, 0)
+K(T_ADD + .25, 'T', -.3, .1, 0, 1.6, 15, .5, 46, 0)
 K(W('gain') + .1, 'T', 0, .15, 0, 1.1, -20, .3, 44, 0)
-KE(W('seconds', after=29) + .05, (1.6, 32.6, -1.2), (0, 34.0, 3.9), 50, 0)
+K(W('seconds', after=29) + .05, 'T', 0, .2, 0, 1.25, 35, .45, 46, 0)
 # 7. ten pennies: orbit the hero and the tray; proud; except... panic
-K(T_TEN + .1, 'T', -.9, 0, 0, 2.6, -40, .4, 50, 0)
-K(T_TEN + .6, 'T', -.9, 0, 0, 2.4, 10, .3, 50, 0)
+K(T_TEN + .1, 'T', -1.4, 0, 0, 2.6, 40, .4, 50, 0)
+K(T_TEN + .6, 'T', -1.4, 0, 0, 2.4, 60, .3, 50, 0)
 K(T_SOLVED + .1, 'H', 0, 0, 0, 1.9, 75, .2, 46, 0)
 K(T_EXCEPT + .5, 'H', 0, 0, 0, 1.35, 72, .05, 42, 0)
 K(T_YEAR - .1, 'H', 0, 0, 0, 1.05, 70, .0, 40, 3)
 # 8. a year flies by: out through the dial, over the square
-KE(T_YEAR + .35, (.5, 33.6, 1.7), (0, 34.0, 4.0), 52, 0)
-KE(T_YEAR + .85, (0, 34.0, 4.7), (0, 33.2, 9.0), 56, 0)
+KE(T_YEAR + .35, (.4, 33.9, 1.9), (.5, 14.0, 26.0), 52, 0)
+KE(T_YEAR + .85, (0, 34.0, 4.7), (2.0, 10.0, 18.0), 56, 0)
 KE(T_YEAR + 1.6, (3.0, 30.0, 20.0), (0, 32.0, 0), 56, 0)
 KE(T_YEAR + 2.4, (6.0, 10.0, 30.0), (0, 20.0, 0), 55, 0)
 # 9. the bus leaves before the driver; tomorrow's bread
@@ -358,6 +360,7 @@ KE(T_LEAVE - .2, (-.8, 2.6, 9.6), (4.5, 1.6, 14.6), 50, 0)
 K(T_LEAVE + .6, 'D', 0, -.2, 0, 3.4, 150, .35, 50, 0)
 KE(W('baker', 1) - .05, (-4.4, 2.4, 12.4), (-7.8, 1.7, 8.0), 48, -4)
 KE(T_TOMORROW + .35, (-6.0, 1.95, 10.9), (-7.7, 1.6, 7.8), 44, 0)
+KE(T_EVERY - .25, (-4.6, 2.2, 12.6), (-3.6, 1.6, 8.6), 46, 3)
 # 10. everyone stares at Grandpa: "Five more minutes."
 K(T_EVERY + .1, 'G', 0, -.1, 0, 2.6, 22, .25, 46, 0)
 K(W('Grandpa.', after=40) + .1, 'G', 0, -.1, 0, 1.8, 8, .1, 42, 0)
@@ -414,7 +417,7 @@ def frame(t):
     eye = camera(t)[0]
     # the front dial swings open like a door while the camera flies through it
     m, h = clock_hands(t)
-    op = max(S(t, 1.95, .35) * (1 - S(t, 3.55, .45)), S(t, T_YEAR + .1, .35) * (1 - S(t, T_YEAR + 1.7, .45)))
+    op = max(S(t, 1.95, .35) * (1 - S(t, 3.55, .45)), S(t, T_YEAR - .6, .4) * (1 - S(t, T_YEAR + 1.7, .45)))
     dial(b, m, h, op)
     bong = max(exp(-((t - T_BONG) / .25) ** 2), exp(-((t - T_LAST) / .25) ** 2))
     if bong > .02:
@@ -446,7 +449,7 @@ def frame(t):
         tp = tray_pos(t)
         panel(b, 's_plus', tp[0], tp[1] + .5 + .4 * f, tp[2] + .2, .35 * (1 - (2 * f - 1) ** 8), yaw=.4, depth=.02)
     for i in range(10):
-        a = T_TEN + .16 * i + .3
+        a = T_TEN + .12 * i + .3
         if a < t < a + .3 or (i == 9 and a < t < a + 1.0):
             tp = tray_pos(t)
             panel(b, 'n%d' % (i + 1), tp[0] - .5, tp[1] + .55, tp[2] + .25, .4 * (1 + .3 * exp(-((t - a) / .06) ** 2)), yaw=-.5, depth=.02)

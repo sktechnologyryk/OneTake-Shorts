@@ -18,6 +18,7 @@
 ```
 python onetake-shorts/scripts/make.py new "Title" --mechanism slug   # copies the proven scene template
 python onetake-shorts/scripts/make.py episodes/<slug> pre            # voice, art, sheets, sound, subs
+python onetake-shorts/scripts/make.py episodes/<slug> cam            # camera collision check, NO render (~20 s), fix until clean
 python onetake-shorts/scripts/make.py episodes/<slug> draft scan     # 360 px draft + auto glitch scan
 python onetake-shorts/scripts/make.py episodes/<slug> final          # 1440x2560 60 fps master, checks, storyboard, .blend
 ```

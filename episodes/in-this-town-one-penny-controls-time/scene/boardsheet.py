@@ -2,11 +2,11 @@
 import sys, subprocess as sp, os
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
-beats = [(1.8, 'Hook: piano aboard'), (3.8, 'Tilt up to the wheel'), (6.0, 'Angus shouts the bet'), (7.7, 'Nell: "Deal."'),
-         (9.4, 'Falkirk Wheel reveal'), (12.3, '24 m drop'), (16.0, 'Gondola + seesaw'), (20.3, 'Angus winks: right?'),
-         (23.5, 'Boat floats in, water out'), (27.5, 'Displaced water block'), (31.0, 'Archimedes bust'), (33.6, 'Both sides level'),
-         (35.6, 'Nell presses button'), (37.6, 'Wheel turns'), (40.0, 'Gear train'), (45.5, 'Eight kettles'),
-         (49.3, 'Nell waits up top'), (52.3, 'Eight teas, Angus.')]
+beats = [(.8, 'Hook: one penny lands'), (2.6, 'Pull back from the pendulum'), (4.6, 'Tower reveal'), (5.9, 'Baker flips OPEN'),
+         (6.8, 'Bus doors close'), (8.6, 'Grandpa: instantly asleep'), (10.4, 'Hero sprints, 4 s late'), (12.5, 'Smack: missed the bus'),
+         (13.9, 'Into the tower'), (15.5, 'Whack the gears'), (17.9, 'Pendulum pushes back'), (19.6, 'Oil: big mistake'),
+         (22.7, 'The penny stack'), (25.6, 'Great Clock fact'), (28.2, '+0.4 s a day'), (33.3, 'Ten pennies: solved!'),
+         (36.4, 'A year flies by'), (44.4, 'Five more minutes.')]
 W, H = 270, 480
 out = Image.new('RGB', (W * 6, (H + 56) * 3), (24, 26, 34))
 d = ImageDraw.Draw(out); f = ImageFont.truetype(os.path.join(HERE, 'Poppins-ExtraBold.ttf'), 19)

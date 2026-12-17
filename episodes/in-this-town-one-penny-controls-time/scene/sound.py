@@ -204,7 +204,7 @@ def effects():
     ting(F.T_PENNY, 1.2)
     ting(F.T_ADD + .45, 1.1)
     for i in range(10):
-        ting(F.T_TEN + .16 * i + .3, .9, 2400 * 2 ** (i / 12))
+        ting(F.T_TEN + .12 * i + .3, .9, 2400 * 2 ** (i / 12))
     add(s, sweep(500, 1600, .15) * np.exp(-tt(.15) * 10) * .4, F.T_ADD + .5, 1.)         # "+0.4 s" pop
     # bells
     add(s, bell(196, 4.5, 1.), F.T_BONG, 1.)
